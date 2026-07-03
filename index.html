@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniTask - Organizador de tareas universitarias</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Vista 1: Bienvenida -->
+    <section id="vista-inicio" class="vista activa" aria-labelledby="titulo-inicio">
+      <main class="pantalla bienvenida">
+        <div class="logo-contenedor" aria-label="Logo de UniTask">
+          <div class="logo-icono" aria-hidden="true">✓</div>
+          <h1 id="titulo-inicio">Uni<span>Task</span></h1>
+        </div>
+
+        <p class="descripcion">
+          Organiza tus tareas universitarias de forma fácil y rápida.
+        </p>
+
+        <button class="boton-principal" type="button" data-vista="vista-dashboard">
+          Comenzar
+        </button>
+      </main>
+    </section>
+
+    <!-- Vista 2: Dashboard / Materias -->
+    <section id="vista-dashboard" class="vista" aria-labelledby="titulo-dashboard">
+      <header class="encabezado">
+        <h1 id="titulo-dashboard">Hola, Bienvenido/a</h1>
+        <p>Organiza tus materias y tareas próximas</p>
+      </header>
+
+      <main class="contenido">
+        <section aria-labelledby="titulo-materias">
+          <h2 id="titulo-materias">Materias</h2>
+
+          <div class="grupo-botones">
+            <button class="boton-materia" type="button">Programación</button>
+            <button class="boton-materia" type="button">HCI</button>
+            <button class="boton-materia" type="button">Base de Datos</button>
+            <button class="boton-materia" type="button">Redes</button>
+          </div>
+        </section>
+
+        <section aria-labelledby="titulo-tareas">
+          <h2 id="titulo-tareas">Tareas próximas</h2>
+
+          <article class="tarjeta tarea-alta">
+            <h3>Proyecto de Programación - Interfaz Web</h3>
+            <p><strong>Entrega:</strong> Hoy</p>
+            <p><strong>Prioridad:</strong> Alta</p>
+          </article>
+
+          <article class="tarjeta tarea-media">
+            <h3>Informe de HCI - Accesibilidad WCAG</h3>
+            <p><strong>Entrega:</strong> Mañana</p>
+            <p><strong>Prioridad:</strong> Media</p>
+          </article>
+        </section>
+
+        <button class="boton-flotante" type="button" data-vista="vista-nueva-tarea" aria-label="Agregar nueva tarea">
+          +
+        </button>
+      </main>
+
+      <nav class="menu-inferior" aria-label="Menú principal">
+        <button type="button" class="activo" data-vista="vista-dashboard">Inicio</button>
+        <button type="button" data-vista="vista-nueva-tarea">Tareas</button>
+        <button type="button" data-vista="vista-calendario">Calendario</button>
+        <button type="button" data-vista="vista-perfil">Perfil</button>
+      </nav>
+    </section>
+
+    <!-- Vista 3: Nueva tarea -->
+    <section id="vista-nueva-tarea" class="vista" aria-labelledby="titulo-nueva-tarea">
+      <header class="encabezado-formulario">
+        <button class="boton-volver" type="button" data-vista="vista-dashboard" aria-label="Volver al inicio">
+          ←
+        </button>
+        <h1 id="titulo-nueva-tarea">Nueva tarea</h1>
+      </header>
+
+      <main class="contenido">
+        <p class="texto-ayuda">
+          Completa los datos para registrar una actividad.
+        </p>
+
+        <form id="formulario-tarea" novalidate>
+          <div class="campo">
+            <label for="nombre-tarea">Nombre de la tarea</label>
+            <input 
+              type="text" 
+              id="nombre-tarea" 
+              name="nombre-tarea" 
+              placeholder="Ejemplo: Informe de HCI"
+              required
+            />
+            <span class="mensaje-error" id="error-nombre"></span>
+          </div>
+
+          <div class="campo">
+            <label for="materia">Materia</label>
+            <select id="materia" name="materia" required>
+              <option value="">Selecciona una materia</option>
+              <option value="Programación">Programación</option>
+              <option value="HCI">HCI</option>
+              <option value="Base de Datos">Base de Datos</option>
+              <option value="Redes">Redes</option>
+            </select>
+            <span class="mensaje-error" id="error-materia"></span>
+          </div>
+
+          <div class="campo">
+            <label for="fecha-entrega">Fecha de entrega</label>
+            <input 
+              type="date" 
+              id="fecha-entrega" 
+              name="fecha-entrega" 
+              required
+            />
+            <span class="mensaje-error" id="error-fecha"></span>
+          </div>
+
+          <div class="campo">
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" name="prioridad" required>
+              <option value="">Selecciona la prioridad</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+            <span class="mensaje-error" id="error-prioridad"></span>
+          </div>
+
+          <button class="boton-principal" type="submit">
+            Guardar tarea
+          </button>
+
+          <p id="mensaje-exito" class="mensaje-exito" role="status"></p>
+        </form>
+      </main>
+
+      <nav class="menu-inferior" aria-label="Menú principal">
+        <button type="button" data-vista="vista-dashboard">Inicio</button>
+        <button type="button" class="activo" data-vista="vista-nueva-tarea">Tareas</button>
+        <button type="button" data-vista="vista-calendario">Calendario</button>
+        <button type="button" data-vista="vista-perfil">Perfil</button>
+      </nav>
+    </section>
+
+    <!-- Vista 4: Calendario -->
+    <section id="vista-calendario" class="vista" aria-labelledby="titulo-calendario">
+      <header class="encabezado">
+        <h1 id="titulo-calendario">Próximas entregas</h1>
+      </header>
+
+      <main class="contenido">
+        <article class="tarjeta entrega-completada">
+          <h2>Proyecto de Programación</h2>
+          <p><strong>Fecha:</strong> 11 de mayo</p>
+          <p><strong>Estado:</strong> Entregado</p>
+        </article>
+
+        <article class="tarjeta entrega-progreso">
+          <h2>Informe de HCI</h2>
+          <p><strong>Fecha:</strong> 13 de mayo</p>
+          <p><strong>Estado:</strong> En progreso</p>
+        </article>
+
+        <article class="tarjeta entrega-pendiente">
+          <h2>Actividad de Base de Datos</h2>
+          <p><strong>Fecha:</strong> 15 de mayo</p>
+          <p><strong>Estado:</strong> No iniciado</p>
+        </article>
+      </main>
+
+      <nav class="menu-inferior" aria-label="Menú principal">
+        <button type="button" data-vista="vista-dashboard">Inicio</button>
+        <button type="button" data-vista="vista-nueva-tarea">Tareas</button>
+        <button type="button" class="activo" data-vista="vista-calendario">Calendario</button>
+        <button type="button" data-vista="vista-perfil">Perfil</button>
+      </nav>
+    </section>
+
+    <!-- Vista 5: Perfil -->
+    <section id="vista-perfil" class="vista" aria-labelledby="titulo-perfil">
+      <header class="encabezado">
+        <h1 id="titulo-perfil">Perfil</h1>
+        <p>Sección en desarrollo</p>
+      </header>
+
+      <main class="contenido perfil-proximamente">
+        <div class="icono-proximamente" aria-hidden="true">👤</div>
+
+        <h2>Próximamente</h2>
+
+        <p>
+          En esta sección se podrá visualizar la información del estudiante,
+          sus materias registradas y el resumen de tareas académicas.
+        </p>
+
+        <button class="boton-principal" type="button" data-vista="vista-dashboard">
+          Volver al inicio
+        </button>
+      </main>
+
+      <nav class="menu-inferior" aria-label="Menú principal">
+        <button type="button" data-vista="vista-dashboard">Inicio</button>
+        <button type="button" data-vista="vista-nueva-tarea">Tareas</button>
+        <button type="button" data-vista="vista-calendario">Calendario</button>
+        <button type="button" class="activo" data-vista="vista-perfil">Perfil</button>
+      </nav>
+    </section>
+
+  </div>
+
+  <button id="cambiar-tema" class="boton-tema" type="button" aria-label="Activar modo oscuro">
+    🌙 Modo oscuro
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
